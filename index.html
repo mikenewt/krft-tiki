@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>KRFT Tiki — Craft Tiki Bar in Kyoto</title>
+    <meta name="description" content="KRFT Tiki is a craft tiki bar in Kyoto, Japan. Tropical cocktails, cozy vibes, and good times. Come for the rum, stay for the hospitality." />
+
+    <!-- Open Graph / Twitter (placeholder for now) -->
+    <meta property="og:title" content="KRFT Tiki — Craft Tiki Bar in Kyoto" />
+    <meta property="og:description" content="Craft tiki cocktails in the heart of Kyoto." />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="img/krft_tiki_splash_image.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="KRFT Tiki — Craft Tiki Bar in Kyoto" />
+    <meta name="twitter:description" content="Craft tiki cocktails in the heart of Kyoto." />
+    <meta name="twitter:image" content="img/krft_tiki_splash_image.jpg" />
+
+    <!-- Favicon (using logo for now) -->
+    <link rel="icon" href="./img/krft_tiki_logo.jpg" />
+
+    <!-- Tailwind CSS (CDN for initial prototype) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+  </head>
+  <body class="bg-stone-950 text-stone-100 antialiased">
+    <!-- Header / Nav -->
+    <header class="sticky top-0 z-50 backdrop-blur bg-stone-950/70 border-b border-stone-800">
+      <div class="container mx-auto px-4">
+        <nav class="flex items-center justify-between py-3" aria-label="Primary">
+          <a href="#home" class="flex items-center gap-3">
+            <img src="./img/krft_tiki_logo.jpg" alt="KRFT Tiki tiki-head logo" class="h-10 w-10 rounded-md ring-1 ring-stone-700 object-cover" />
+            <span class="text-lg font-semibold tracking-wide">KRFT Tiki</span>
+          </a>
+          <ul class="hidden md:flex items-center gap-6 text-sm text-stone-300">
+            <li><a class="hover:text-white" href="#about">About</a></li>
+            <li><a class="hover:text-white" href="#menu">Menu</a></li>
+            <li><a class="hover:text-white" href="#gallery">Gallery</a></li>
+            <li><a class="hover:text-white" href="#location">Location & Hours</a></li>
+            <li><a class="hover:text-white" href="#contact">Contact</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <!-- Hero -->
+    <section id="home" class="relative min-h-[70vh] md:min-h-[80vh] grid place-items-center overflow-hidden">
+      <div
+        class="absolute inset-0 bg-cover bg-center"
+        style="background-image: url('./img/krft_tiki_splash_image.jpg');"
+        role="img"
+        aria-label="Tropical tiki ambiance"
+      ></div>
+      <div class="absolute inset-0 bg-gradient-to-b from-stone-950/10 via-stone-950/60 to-stone-950"></div>
+
+      <div class="relative container mx-auto px-4 py-24 text-center">
+        <div class="mx-auto max-w-3xl">
+          <div class="inline-flex items-center gap-3 bg-stone-900/60 ring-1 ring-stone-700 px-3 py-2 rounded-full mb-6">
+            <img src="./img/krft_tiki_logo.jpg" alt="KRFT Tiki tiki-head logo" class="h-6 w-6 rounded-md object-cover" />
+            <span class="text-xs uppercase tracking-widest text-stone-300">Minamiza • Higashiyama • Kyoto</span>
+          </div>
+          <h1 class="text-4xl md:text-5xl font-extrabold tracking-tight">
+            KRFT Tiki — Kyoto's First Tiki Bar.
+          </h1>
+          <p class="mt-4 text-lg md:text-xl text-stone-300">
+            Tucked away near Gion. Modern tiki with Japanese craft.
+          </p>
+          <div class="mt-8 flex flex-col sm:flex-row gap-3 justify-center">
+            <a href="#menu" class="inline-flex justify-center items-center px-5 py-3 rounded-md bg-amber-500 text-stone-950 font-semibold hover:bg-amber-400 transition">
+              View Menu
+            </a>
+            <a href="#location" class="inline-flex justify-center items-center px-5 py-3 rounded-md bg-stone-800 text-white font-semibold hover:bg-stone-700 transition ring-1 ring-stone-700">
+              Find Us
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section id="about" class="py-16 md:py-24">
+      <div class="container mx-auto px-4 grid md:grid-cols-2 gap-10 items-center">
+        <div>
+          <h2 class="text-2xl md:text-3xl font-bold">About KRFT Tiki</h2>
+          <p class="mt-4 text-stone-300 leading-relaxed">
+            Nestled near Gion in Kyoto's historic Higashiyama Ward, KRFT Tiki blends classic tiki traditions with Japanese craft spirits and seasonal ingredients. Expect balanced drinks, hand-carved garnishes, and a warm neighborhood vibe.
+          </p>
+          <ul class="mt-6 space-y-2 text-stone-300">
+            <li class="flex items-start gap-3"><span class="mt-1 h-2 w-2 rounded-full bg-amber-500"></span> Signature rum-focused cocktails</li>
+            <li class="flex items-start gap-3"><span class="mt-1 h-2 w-2 rounded-full bg-amber-500"></span> Rotating seasonal menu</li>
+            <li class="flex items-start gap-3"><span class="mt-1 h-2 w-2 rounded-full bg-amber-500"></span> Cozy, intimate space</li>
+          </ul>
+        </div>
+        <div class="relative aspect-[4/3] w-full overflow-hidden rounded-xl ring-1 ring-stone-800">
+          <img src="./img/krft_tiki_splash_image.jpg" alt="Bar interior" class="h-full w-full object-cover" />
+          <div class="absolute inset-0 bg-gradient-to-tr from-stone-950/0 to-stone-950/30"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Menu (placeholder items) -->
+    <section id="menu" class="py-16 md:py-24 bg-stone-900/50 border-y border-stone-800">
+      <div class="container mx-auto px-4">
+        <h2 class="text-2xl md:text-3xl font-bold">Menu Highlights</h2>
+        <p class="mt-3 text-stone-300">A rotating list of classics and originals. Here are a few signatures:</p>
+        <div class="mt-8 grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- Permanent Vacation -->
+          <div class="p-5 rounded-xl bg-stone-900 ring-1 ring-stone-800">
+            <h3 class="font-semibold">Permanent Vacation</h3>
+            <p class="mt-1 text-sm text-stone-400">Modern tiki favorite with passion fruit, citrus, island spice, and a rich rum backbone.</p>
+            <p class="mt-3 text-sm italic text-stone-400">“Permanent vacation is the passion fruit drink that convinces you vacation might not ever end.”</p>
+            <div class="mt-4 text-amber-400 font-semibold">¥2,200</div>
+          </div>
+          <!-- Almond Colada -->
+          <div class="p-5 rounded-xl bg-stone-900 ring-1 ring-stone-800">
+            <h3 class="font-semibold">Almond Colada</h3>
+            <p class="mt-1 text-sm text-stone-400">A silky riff on the classic: coconut and pineapple layered with almond orgeat for depth.</p>
+            <p class="mt-3 text-sm italic text-stone-400">“We had the almond colada … really nice!!! Would definitely recommend.”</p>
+            <div class="mt-4 text-amber-400 font-semibold">¥2,000</div>
+          </div>
+          <!-- Apple Pie Sour -->
+          <div class="p-5 rounded-xl bg-stone-900 ring-1 ring-stone-800">
+            <h3 class="font-semibold">Apple Pie Sour</h3>
+            <p class="mt-1 text-sm text-stone-400">Cozy, tart, and aromatic—apple jam, warm spice, and bright citrus in a smooth sour.</p>
+            <p class="mt-3 text-sm italic text-stone-400">“I especially liked the Apple Pie Sour … you literally can’t go wrong.”</p>
+            <div class="mt-4 text-amber-400 font-semibold">¥2,300</div>
+          </div>
+        </div>
+
+        <div class="mt-8">
+          <a href="#contact" class="inline-flex items-center gap-2 text-amber-400 hover:text-amber-300">Full menu & reservations →</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Gallery (placeholder) -->
+    <section id="gallery" class="py-16 md:py-24">
+      <div class="container mx-auto px-4">
+        <h2 class="text-2xl md:text-3xl font-bold">Gallery</h2>
+        <p class="mt-3 text-stone-300">A peek into the vibes. More photos coming soon.</p>
+        <div class="mt-8 grid grid-cols-2 md:grid-cols-3 gap-3">
+          <img src="./img/gallery1.jpg" alt="Tiki cocktail" class="aspect-square w-full object-cover rounded-lg ring-1 ring-stone-800" />
+          <img src="./img/gallery2.jpg" alt="Bar interior" class="aspect-square w-full object-cover rounded-lg ring-1 ring-stone-800" />
+          <img src="./img/gallery3.jpg" alt="Tiki garnish" class="aspect-square w-full object-cover rounded-lg ring-1 ring-stone-800" />
+          <img src="./img/gallery4.jpg" alt="Rum selection" class="aspect-square w-full object-cover rounded-lg ring-1 ring-stone-800" />
+          <img src="./img/gallery5.jpg" alt="Interior details" class="aspect-square w-full object-cover rounded-lg ring-1 ring-stone-800" />
+          <img src="./img/gallery6.jpg" alt="Candlelight vibes" class="aspect-square w-full object-cover rounded-lg ring-1 ring-stone-800" />
+        </div>
+      </div>
+    </section>
+
+    <!-- Location & Hours (placeholder) -->
+    <section id="location" class="py-16 md:py-24 bg-stone-900/50 border-y border-stone-800">
+      <div class="container mx-auto px-4 grid md:grid-cols-2 gap-10 items-start">
+        <div>
+          <h2 class="text-2xl md:text-3xl font-bold">Location & Hours</h2>
+          <p class="mt-3 text-stone-300">Higashiyama, Kyoto — steps from Minamiza Theatre.</p>
+          <dl class="mt-6 grid grid-cols-2 gap-4 text-sm">
+            <div class="col-span-2">
+              <dt class="text-stone-400">Address</dt>
+              <dd class="mt-1">〒605-0802 Kyoto, Higashiyama Ward, Yamatocho, 18−18 KABIN Minamiza1階</dd>
+              <!-- <dd class="mt-1">東山区大和大路通四条下る大和町18-18 KABIN Minamiza1階, Kyoto, Japan 605-0802</dd> -->
+            </div>
+            <div class="col-span-2">
+              <dt class="text-stone-400">Hours</dt>
+              <dd class="mt-1">Daily: 17:00–24:00</dd>
+              <dd>Thursday: Closed</dd>
+            </div>
+          </dl>
+        </div>
+
+        <div>
+          <div class="relative aspect-[4/3] w-full overflow-hidden rounded-xl ring-1 ring-stone-800 bg-stone-900">
+            <iframe
+              title="Map to KRFT Tiki"
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3472.407727753195!2d135.77026477575768!3d35.00298887281373!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x6001097bef432123%3A0xfa4f5b9cd51e38fe!2sBar%20KRFT%20Tiki!5e1!3m2!1sen!2sjp!4v1754664003564!5m2!1sen!2sjp"
+              class="absolute inset-0 w-full h-full"
+              style="border:0;"
+              allowfullscreen=""
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+            ></iframe>
+          </div>
+          <div class="mt-2 text-right">
+            <a
+              class="text-sm text-amber-400 hover:text-amber-300"
+              target="_blank"
+              rel="noopener"
+              href="https://www.google.com/maps/search/?api=1&query=35.00298887281373,135.77026477575768"
+            >Open in Google Maps →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="py-16 md:py-24">
+      <div class="container mx-auto px-4">
+        <h2 class="text-2xl md:text-3xl font-bold">Contact</h2>
+        <p class="mt-3 text-stone-300">Questions, private events, or collaborations? Reach out.</p>
+        <div class="mt-8 grid sm:grid-cols-2 gap-6">
+          <div class="p-5 rounded-xl bg-stone-900 ring-1 ring-stone-800">
+            <h3 class="font-semibold">Email</h3>
+            <a class="mt-2 block text-amber-400 hover:text-amber-300" href="mailto:hello@krft.tiki">hello@krft.tiki</a>
+          </div>
+          <div class="p-5 rounded-xl bg-stone-900 ring-1 ring-stone-800">
+            <h3 class="font-semibold">Instagram</h3>
+            <a class="mt-2 inline-flex items-center gap-2 text-amber-400 hover:text-amber-300" href="#" target="_blank" rel="noopener">@krfttiki</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="border-t border-stone-800 py-10">
+      <div class="container mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-stone-400">
+        <div class="flex items-center gap-3">
+          <img src="./img/krft_tiki_logo_circle.jpg" alt="KRFT Tiki round logo" class="h-6 w-6 rounded-full object-cover" />
+          <span>© KRFT Tiki. Kyoto, Japan.</span>
+        </div>
+        <div class="flex items-center gap-4">
+          <a href="#about" class="hover:text-stone-200">About</a>
+          <a href="#menu" class="hover:text-stone-200">Menu</a>
+          <a href="#location" class="hover:text-stone-200">Location</a>
+          <a href="#contact" class="hover:text-stone-200">Contact</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+  </html>
+
+
