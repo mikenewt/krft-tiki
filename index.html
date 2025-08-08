@@ -21,6 +21,9 @@
 
     <!-- Tailwind CSS (CDN for initial prototype) -->
     <script src="https://cdn.tailwindcss.com"></script>
+    <!-- MapLibre GL JS (vector tiles) -->
+    <link href="https://unpkg.com/maplibre-gl@3.6.2/dist/maplibre-gl.css" rel="stylesheet" />
+    <script src="https://unpkg.com/maplibre-gl@3.6.2/dist/maplibre-gl.js"></script>
   </head>
   <body class="bg-stone-950 text-stone-100 antialiased">
     <!-- Header / Nav -->
@@ -169,24 +172,9 @@
         </div>
 
         <div>
-          <div class="relative aspect-[4/3] w-full overflow-hidden rounded-xl ring-1 ring-stone-800 bg-stone-900">
-            <iframe
-              title="Map to KRFT Tiki"
-              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3472.407727753195!2d135.77026477575768!3d35.00298887281373!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x6001097bef432123%3A0xfa4f5b9cd51e38fe!2sBar%20KRFT%20Tiki!5e1!3m2!1sen!2sjp!4v1754664003564!5m2!1sen!2sjp"
-              class="absolute inset-0 w-full h-full"
-              style="border:0;"
-              allowfullscreen=""
-              loading="lazy"
-              referrerpolicy="no-referrer-when-downgrade"
-            ></iframe>
-          </div>
+          <div id="krft-map" class="h-64 md:h-80 w-full overflow-hidden rounded-xl ring-1 ring-stone-800 bg-stone-900" aria-label="Map showing the location of KRFT Tiki"></div>
           <div class="mt-2 text-right">
-            <a
-              class="text-sm text-amber-400 hover:text-amber-300"
-              target="_blank"
-              rel="noopener"
-              href="https://www.google.com/maps/search/?api=1&query=35.00298887281373,135.77026477575768"
-            >Open in Google Maps →</a>
+            <a class="text-sm text-amber-400 hover:text-amber-300" href="https://maps.app.goo.gl/9gZSNqbsu5jc3aAE6" target="_blank" rel="noopener">Open in Google Maps →</a>
           </div>
         </div>
       </div>
@@ -204,7 +192,7 @@
           </div>
           <div class="p-5 rounded-xl bg-stone-900 ring-1 ring-stone-800">
             <h3 class="font-semibold">Instagram</h3>
-            <a class="mt-2 inline-flex items-center gap-2 text-amber-400 hover:text-amber-300" href="#" target="_blank" rel="noopener">@krfttiki</a>
+            <a class="mt-2 inline-flex items-center gap-2 text-amber-400 hover:text-amber-300" href="https://instagram.com/krft_tiki" target="_blank" rel="noopener">@krft_tiki</a>
           </div>
         </div>
       </div>
@@ -226,6 +214,70 @@
       </div>
     </footer>
   </body>
+  <script>
+    (function () {
+      const lng = 135.77026477575768;
+      const lat = 35.00298887281373;
+      function initMap() {
+        if (!window.maplibregl) return;
+
+        const vectorStyleUrl = 'https://demotiles.maplibre.org/style.json';
+        const rasterStyle = {
+          version: 8,
+          sources: {
+            osm: {
+              type: 'raster',
+              tiles: ['https://tile.openstreetmap.org/{z}/{x}/{y}.png'],
+              tileSize: 256,
+              attribution:
+                '© OpenStreetMap contributors',
+            },
+          },
+          layers: [
+            { id: 'osm-tiles', type: 'raster', source: 'osm' },
+          ],
+          glyphs: 'https://demotiles.maplibre.org/font/{fontstack}/{range}.pbf',
+        };
+
+        const map = new maplibregl.Map({
+          container: 'krft-map',
+          style: vectorStyleUrl,
+          center: [lng, lat],
+          zoom: 16,
+          cooperativeGestures: true,
+        });
+
+        let fellBack = false;
+        map.on('error', () => {
+          if (!fellBack) {
+            fellBack = true;
+            map.setStyle(rasterStyle);
+          }
+        });
+
+        map.addControl(new maplibregl.NavigationControl({ showCompass: false }), 'top-right');
+        map.scrollZoom.disable();
+
+        const el = document.createElement('div');
+        el.style.width = '36px';
+        el.style.height = '36px';
+        el.style.borderRadius = '0.5rem';
+        el.style.backgroundImage = "url('./img/krft_tiki_logo.jpg')";
+        el.style.backgroundSize = 'cover';
+        el.style.border = '2px solid rgba(255,255,255,0.9)';
+        el.style.boxShadow = '0 6px 16px rgba(0,0,0,0.35)';
+
+        new maplibregl.Marker({ element: el, anchor: 'bottom' })
+          .setLngLat([lng, lat])
+          .addTo(map);
+      }
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initMap);
+      } else {
+        initMap();
+      }
+    })();
+  </script>
   </html>
 
 
